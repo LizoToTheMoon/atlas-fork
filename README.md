@@ -63,6 +63,29 @@ The model's default training settings are available with
 `python train.py --help`; `--device auto` selects CUDA when available and CPU
 otherwise. To force CPU, use `--device cpu`.
 
+## Train on real terrain (NASA SRTM elevation + ESA WorldCover)
+
+`fetch_real_data.py` downloads real elevation and land cover for 42 varied regions of the
+Earth (mountains, coasts, deserts, rainforest, ice, fjords, volcanoes...) and turns them
+into training maps in the same format as `generate_data.py`. No account is needed; it
+downloads about 60 MB and takes 15-20 minutes (downloads are kept, so a second run is fast).
+
+```powershell
+python fetch_real_data.py
+python train.py --data data/real_maps.npz --epochs 12 --batch-size 8 --device cpu
+```
+
+- Elevation: Terrain Tiles on AWS (mostly NASA SRTM, public domain; ETOPO1 for the sea floor).
+- Land cover: ESA WorldCover 2021 (CC BY 4.0: needs a credit line).
+- Credits for both are written to `data/real/ATTRIBUTION.txt`; keep that with the data.
+- WorldCover's land types become Atlas's classes (trees: forest, bare ground: desert, snow and
+  ice: snow, grass/crops/towns/shrubs: plains, thin water on land: river, wide water: lake);
+  hills and mountains come from height (1,000 m and 2,200 m), and the sea is split at 200 m deep.
+- The moisture layer is an estimate (how green the land is over a wide area): real rainfall
+  data needs a NASA Earthdata account.
+- Each map is 1 x 1 degree (about 111 km) at 64 x 64 (`--size`); full-detail copies (128 x 128,
+  elevation in metres) are in `data/real/raw/`, and `data/real/places.json` says where each is.
+
 ## Generation controls
 
 - `--seed 42`: make the procedural guide repeatable.
@@ -101,8 +124,9 @@ python -m unittest discover -s tests -v
 
 ## Current limitations / next milestones
 
-There is no graphical interface, natural-language parser, real-world training
-dataset, city/dungeon/video-game level generator, or 3D pipeline yet. The
+There is no graphical interface, natural-language parser, city/dungeon/video-game
+level generator, or 3D pipeline yet (a real-world training set can be downloaded:
+see above). The
 current interface is command-line plus a saved PNG preview. Those features need
 separate datasets, models, and validation; this prototype does not claim them.
 

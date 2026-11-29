@@ -41,13 +41,15 @@ def main():
     parser.add_argument("--lr", type=float, default=0.001)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
+    parser.add_argument("--data", default="data/maps.npz",
+                        help="training maps: data/maps.npz (generate_data.py) or data/real_maps.npz (fetch_real_data.py)")
     args = parser.parse_args()
     if args.epochs < 1 or args.batch_size < 1 or args.lr <= 0:
         raise SystemExit("epochs, batch-size, and learning rate must be positive.")
 
-    data_path = Path("data/maps.npz")
+    data_path = Path(args.data)
     if not data_path.exists():
-        raise SystemExit("Dataset not found. Run: python generate_data.py")
+        raise SystemExit("Dataset not found. Run: python generate_data.py (or python fetch_real_data.py for real terrain)")
 
     with np.load(data_path) as data:
         if "inputs" not in data or "targets" not in data:
