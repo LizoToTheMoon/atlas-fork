@@ -1,3 +1,40 @@
+# Atlas AI v0.4: natural terrain and satellite colours
+
+Changes to v0.3.2 (below). All tests (numpy only, 18):
+`python -m unittest tests.test_fixes tests.test_upgrades tests.test_terrain_look -v`
+
+**Natural coastlines** (`atlas_ai/data.py`)
+- Island outlines are bent by smooth noise ("domain warping") and roughened at every scale, giving
+  bays, inlets, peninsulas and archipelagos. This replaces the sine waves round each island, which
+  made regular star shapes. Judged by eye against real satellite maps (Canadian Arctic, Indonesia,
+  Bay of Bengal) used as visual reference only: no map images were used as training data.
+- Lakes are bent and roughened the same way (no perfect ovals).
+- The edge fade follows a rounded, bent outline, so big islands no longer get straight coasts
+  along the map border. Land still never touches the edge (checked over 240 worlds).
+- Land rises gradually from the shore (low coasts, mountains inland); heights are then stretched
+  back to the full range so interiors still reach hills, mountains and snow.
+- Finer detail layers are weaker (each about half the last, like real terrain): no more
+  cliff-like bumps every few metres on 2048 maps.
+- Beaches are a thin edge; desert needs it really dry and warm (it used to cover every dry spot
+  of any warm world, and plains never appeared on warm worlds).
+
+**Satellite colours** (`atlas_ai/colorize.py`, new)
+- Every pixel coloured from what's there instead of 10 flat colours: water by depth (turquoise
+  shallows to deep navy), plants by moisture and warmth (lush green, olive, dry grass, tundra),
+  beach and dune sand, bare rock on steep slopes, snow and glacier ice, hillshading lit from the
+  north-west, fine texture, soft blends.
+- `generate.py` draws its picture this way by default (`--style classes` for the old flat map).
+- Exports now include **`color.png`**, the satellite-style colour map, for game engines.
+
+**Still to do:** rivers run in straight lines down the steepest slope (no meanders); uplands are
+mostly bare rock; a 2048 world takes about a minute. The neural model should be retrained (the
+terrain labels changed). Learning real terrain needs real data: public elevation (NASA SRTM,
+public domain) and land cover (ESA WorldCover, free with credit) are the right sources.
+
+Because the noise, warping and edge changed, a seed gives a different world than in v0.3.2.
+
+---
+
 # Atlas AI v0.3.2: big detailed maps
 
 Changes to v0.3.1 (below). All tests: `python -m unittest tests.test_fixes tests.test_upgrades -v` (numpy only).

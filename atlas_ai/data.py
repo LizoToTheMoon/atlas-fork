@@ -4,8 +4,12 @@ NUM_CLASSES = 10
 NUM_INPUT_CHANNELS = 6
 EDGE_FADE_WIDTH = 0.2   # how far in from the map edge land starts to fade (fraction of half the map)
 DEFAULT_MAP_SIZE = 2048 # pixels per side for generated worlds (1 m per pixel on a 2 km world)
+COAST_WARP = 0.55       # how much island outlines are bent (bays, inlets, peninsulas)
+COAST_ROUGHNESS = 0.42  # how ragged coastlines are at every scale
 # finer noise layers used only on maps big enough for them: (frequency, weight)
-DETAIL_LAYERS = [(32, 0.075), (64, 0.05), (128, 0.032), (256, 0.02)]
+# (each finer layer about half as strong as the last, as in real terrain: rough up close, but not a cliff every
+# few metres)
+DETAIL_LAYERS = [(32, 0.06), (64, 0.032), (128, 0.016), (256, 0.008)]
 
 TERRAIN_NAMES = [
     "deep_water",
@@ -161,6 +165,14 @@ def make_example(size, rng, climate=None, landmass=None):
     broad = smooth_noise(size, rng)
     detail = smooth_noise(size, rng)
     moisture_noise = smooth_noise(size, rng)
+    # Natural coastlines: every island's outline is bent by smooth noise ("domain warping"),
+    # which makes winding coasts, bays, inlets and peninsulas like real archipelagos, and
+    # fractal noise roughens it at every scale. (This replaced regular sine waves round
+    # each island, which made star shapes.)
+    warp_x = (smooth_noise(size, rng) - 0.5) * COAST_WARP
+    warp_y = (smooth_noise(size, rng) - 0.5) * COAST_WARP
+    coast_noise = smooth_noise(size, rng) - 0.5
+    wx, wy = x + warp_x, y + warp_y
 
     land_shape = np.full((size, size), -10.0, dtype=np.float32)
 
@@ -184,20 +196,14 @@ def make_example(size, rng, climate=None, landmass=None):
             ry = rng.uniform(0.22, 0.56) * landmass
 
         angle = rng.uniform(0.0, 2.0 * np.pi)
-        dx = x - cx
-        dy = y - cy
+        dx = wx - cx
+        dy = wy - cy
         rotated_x = dx * np.cos(angle) + dy * np.sin(angle)
         rotated_y = -dx * np.sin(angle) + dy * np.cos(angle)
         distance = np.sqrt((rotated_x / rx) ** 2 + (rotated_y / ry) ** 2)
 
-        coastline_waves = (
-            0.10 * np.sin(5.0 * np.arctan2(dy, dx) + rng.uniform(0.0, np.pi))
-            + 0.07 * np.sin(11.0 * np.arctan2(dy, dx) + rng.uniform(0.0, np.pi))
-            + 0.07 * np.sin(18.0 * np.arctan2(dy, dx) + rng.uniform(0.0, np.pi))
-        )
-
         shape = 1.0 - distance
-        shape += coastline_waves
+        shape += COAST_ROUGHNESS * coast_noise
         shape += 0.10 * broad
         if index == 0 and not archipelago:
             shape += 0.05
@@ -206,9 +212,16 @@ def make_example(size, rng, climate=None, landmass=None):
     # Fade land out toward the map border, so islands are whole instead of cut off by
     # the edge of the map. (A shape peaks at about 1.4, so taking 1.6 off at the very
     # edge always leaves open sea there.)
+    # The fade follows a rounded, bent outline (not the map's square edge, which gave big islands straight
+    # coasts); a thin hard band at the very edge still keeps land off the border.
+    round_edge = (np.abs(wx) ** 4 + np.abs(wy) ** 4) ** 0.25
+    fade_bent = np.clip(1.0 - (1.0 - round_edge) / EDGE_FADE_WIDTH, 0.0, 1.0)
     border = 1.0 - np.maximum(np.abs(x), np.abs(y))          # 0 at the edge, 1 in the middle
-    fade = np.clip(1.0 - border / EDGE_FADE_WIDTH, 0.0, 1.0)
-    land_shape = land_shape - 1.6 * fade * fade * (3.0 - 2.0 * fade)
+    # (measured from the last pixel: on the far side x only reaches 1 - 2/size)
+    fade_edge = np.clip(1.0 - (border - 2.0 / size) / 0.04, 0.0, 1.0)
+    fade = np.maximum(fade_bent, fade_edge)
+    # (a shape peaks at about 1.75 with the coast noise, so taking 2.2 off at the edge always leaves sea there)
+    land_shape = land_shape - 2.2 * fade * fade * (3.0 - 2.0 * fade)
 
     land = (land_shape > 0.0).astype(np.float32)
 
@@ -220,7 +233,15 @@ def make_example(size, rng, climate=None, landmass=None):
         + 0.30 * ridge
     ).astype(np.float32)
     elevation = np.clip(elevation, 0.0, 1.0)
+    # land rises gradually from the shore: low coasts, mountains further inland
+    inland = np.clip(land_shape / 0.9, 0.0, 1.0)
+    elevation *= 0.12 + 0.88 * inland * inland * (3.0 - 2.0 * inland)
     elevation *= land
+    # then stretched back to the full range, so the interiors still reach hills, mountains and snow
+    if land.any():
+        top = float(np.percentile(elevation[land > 0.5], 99.5))
+        if top > 1e-3:
+            elevation = np.clip(elevation * (0.92 / top), 0.0, 1.0).astype(np.float32)
 
     # Lakes are placed only in inland terrain and remove land from those cells.
     lake_mask = np.zeros((size, size), dtype=bool)
@@ -230,7 +251,8 @@ def make_example(size, rng, climate=None, landmass=None):
         cy = rng.uniform(-0.68, 0.68)
         radius_x = rng.uniform(0.035, 0.11)
         radius_y = rng.uniform(0.035, 0.11)
-        lake = ((x - cx) / radius_x) ** 2 + ((y - cy) / radius_y) ** 2 < 1.0
+        # (bent and roughened like the coasts, so lakes aren't perfect ovals)
+        lake = ((wx - cx) / radius_x) ** 2 + ((wy - cy) / radius_y) ** 2 < 1.0 + 2.5 * coast_noise
         lake_mask |= lake
     lake_mask &= land.astype(bool)
     lake_mask &= elevation < 0.72
@@ -290,7 +312,7 @@ def make_example(size, rng, climate=None, landmass=None):
     labels[lake_mask] = 1
 
     # A thin, normalized coastal strip creates detailed beaches.
-    beach = (land > 0.5) & (land_shape >= 0.0) & (land_shape < 0.12)
+    beach = (land > 0.5) & (land_shape >= 0.0) & (land_shape < 0.05) & (elevation < 0.2)
     labels[beach] = 2
 
     inland_land = (land > 0.5) & (~beach)
@@ -299,7 +321,9 @@ def make_example(size, rng, climate=None, landmass=None):
     forest = inland_land & (moisture >= 0.46) & (elevation < 0.62)
     labels[forest] = 4
 
-    desert = inland_land & (moisture < 0.46) & (climate > 0.32) & (elevation < 0.72)
+    # desert needs it really dry and warm; moderately dry warm land stays plains/grassland
+    # (was moisture < 0.46 and climate > 0.32: every dry spot of any warm world became desert)
+    desert = inland_land & (moisture < 0.36 - 0.1 * (1.0 - climate)) & (climate > 0.4) & (elevation < 0.72)
     labels[desert] = 5
 
     hills = inland_land & (elevation >= 0.60) & (elevation < 0.72)

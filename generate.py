@@ -51,6 +51,12 @@ def main():
         help="also save the world as data for a game engine: height.png (16-bit), "
              "terrain.png, water.png and world.json in FOLDER",
     )
+    parser.add_argument(
+        "--style",
+        choices=("satellite", "classes"),
+        default="satellite",
+        help="satellite: realistic colours with hillshading; classes: one flat colour per terrain class",
+    )
     parser.add_argument("--world-size", type=float, default=2048.0, help="world width in metres (export)")
     parser.add_argument("--height-m", type=float, default=400.0, help="height of the highest peak in metres (export)")
     parser.add_argument("--depth-m", type=float, default=60.0, help="depth of the deepest sea in metres (export)")
@@ -160,13 +166,20 @@ def main():
     # Render the map.
     plt.figure(figsize=(8, 8))
 
-    plt.imshow(
-        prediction,
-        cmap=ListedColormap(colors),
-        vmin=0,
-        vmax=9,
-        interpolation="nearest",
-    )
+    if args.style == "satellite":
+        # what it would look like from space (atlas_ai/colorize.py)
+        from atlas_ai.colorize import satellite_colors
+        from atlas_ai.export import world_heights
+        heights = world_heights(guide, args.height_m, args.depth_m)
+        plt.imshow(satellite_colors(guide, prediction, heights, args.world_size / size, seed), interpolation="antialiased")
+    else:
+        plt.imshow(
+            prediction,
+            cmap=ListedColormap(colors),
+            vmin=0,
+            vmax=9,
+            interpolation="nearest",
+        )
 
     plt.title(
         f"Atlas AI — {title_source} | climate {args.climate:.2f}"

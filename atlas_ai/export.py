@@ -3,6 +3,7 @@
 A world folder holds:
     height.png     16-bit grayscale heightmap (land and sea floor)
     height.r32     the same heights in metres, raw little-endian float32 (exact; easy for engines)
+    color.png      what the world looks like from space (satellite-style colours, hillshaded)
     terrain.png    8-bit terrain class per cell (0..9, see TERRAIN_NAMES)
     water.png      8-bit mask: 255 where there is standing water (sea and lakes)
     world.json     scale, sea level and how to turn pixel values into metres
@@ -48,6 +49,18 @@ def write_gray_png(path, image):
     header = struct.pack(">IIBBBBB", width, height, bit_depth, 0, 0, 0, 0)
     data = b"\x89PNG\r\n\x1a\n" + _png_chunk(b"IHDR", header) + _png_chunk(b"IDAT", zlib.compress(raw, 9)) + _png_chunk(b"IEND", b"")
     Path(path).write_bytes(data)
+
+
+def write_rgb_png(path, image):
+    """Write an [H, W, 3] uint8 array as a colour PNG."""
+    image = np.ascontiguousarray(image, dtype=np.uint8)
+    if image.ndim != 3 or image.shape[2] != 3:
+        raise ValueError("Expected an [H, W, 3] image.")
+    height, width, _ = image.shape
+    raw = np.hstack([np.zeros((height, 1), dtype=np.uint8), image.reshape(height, -1)]).tobytes()
+    header = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+    Path(path).write_bytes(b"\x89PNG\r\n\x1a\n" + _png_chunk(b"IHDR", header) + _png_chunk(b"IDAT", zlib.compress(raw, 6))
+                           + _png_chunk(b"IEND", b""))
 
 
 def read_gray_png(path):
@@ -115,8 +128,10 @@ def export_world(folder, guide, terrain, seed, climate, landmass, source,
     write_gray_png(folder / "terrain.png", terrain.astype(np.uint8))
     water = (guide[1] <= 0.5)
     write_gray_png(folder / "water.png", np.where(water, 255, 0).astype(np.uint8))
-
     size = int(terrain.shape[0])
+    # what it looks like from space: a colour map an engine can lay on the ground
+    from atlas_ai.colorize import satellite_colors
+    write_rgb_png(folder / "color.png", satellite_colors(guide, terrain, heights, float(world_size_m) / size, int(seed)))
     info = {
         "format": "atlas-world",
         "format_version": FORMAT_VERSION,

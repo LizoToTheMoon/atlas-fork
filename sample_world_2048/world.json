@@ -23,8 +23,8 @@
     "8": "snow",
     "9": "river"
   },
-  "seed": 5,
-  "climate": 0.35,
+  "seed": 31,
+  "climate": 0.45,
   "landmass": 1.0,
   "source": "procedural"
 }
