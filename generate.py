@@ -5,7 +5,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap
 
-from atlas_ai.data import make_example, TERRAIN_NAMES
+from atlas_ai.data import make_example, TERRAIN_NAMES, DEFAULT_MAP_SIZE
 from atlas_ai.export import export_world
 
 
@@ -19,7 +19,8 @@ def main():
         "--size",
         type=int,
         default=None,
-        help="Map width/height; must be divisible by 4",
+        help="Map width/height in pixels, divisible by 4 (default: 2048 for procedural "
+             "maps, 1 m per pixel on a 2 km world; 64 for neural, the size it was trained on)",
     )
     parser.add_argument(
         "--climate",
@@ -58,8 +59,9 @@ def main():
     if args.world_size <= 0 or args.height_m <= 0 or args.depth_m <= 0:
         raise SystemExit("--world-size, --height-m and --depth-m must be positive.")
 
-    # Validate map size.
-    size = args.size or 64
+    # Validate map size. (The neural model was trained on 64x64 maps; running it on a
+    # 2048 map works but needs several GB of memory on the CPU, so it isn't the default.)
+    size = args.size or (DEFAULT_MAP_SIZE if args.render_source == "procedural" else 64)
 
     if size < 16 or size % 4:
         raise SystemExit(

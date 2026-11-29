@@ -2,6 +2,10 @@ import numpy as np
 
 NUM_CLASSES = 10
 NUM_INPUT_CHANNELS = 6
+EDGE_FADE_WIDTH = 0.2   # how far in from the map edge land starts to fade (fraction of half the map)
+DEFAULT_MAP_SIZE = 2048 # pixels per side for generated worlds (1 m per pixel on a 2 km world)
+# finer noise layers used only on maps big enough for them: (frequency, weight)
+DETAIL_LAYERS = [(32, 0.075), (64, 0.05), (128, 0.032), (256, 0.02)]
 
 TERRAIN_NAMES = [
     "deep_water",
@@ -24,20 +28,42 @@ def smooth_noise(size, rng):
     y = y / max(size - 1, 1)
 
     noise = np.zeros((size, size), dtype=np.float32)
-    for frequency, weight in [
+    layers = [
         (2, 0.42),
         (4, 0.27),
         (8, 0.18),
         (16, 0.13),
-    ]:
-        grid = rng.normal(0, 1, (frequency + 1, frequency + 1)).astype(np.float32)
-        gx = x * frequency
-        gy = y * frequency
+    ]
+    # Big maps get finer layers too (ridges, knolls, gullies), or a 2048 map would only be a
+    # blurry 128 map. A layer is added only once each of its cells is 8+ pixels wide, and
+    # after the original four, so small maps (and the training data) come out exactly as before.
+    base_count = len(layers)
+    for frequency, weight in DETAIL_LAYERS:
+        if frequency * 8 <= size:
+            layers.append((frequency, weight))
+    for index, (frequency, weight) in enumerate(layers):
+        if index < base_count:
+            grid = rng.normal(0, 1, (frequency + 1, frequency + 1)).astype(np.float32)
+            gx = x * frequency
+            gy = y * frequency
+            limit = frequency
+        else:
+            # Fine layers are turned to a random angle: lined up with the map they show a
+            # square grid pattern. Turned, the map spans up to 1.42x the layer, so its grid is
+            # made bigger and the sample point shifted to stay inside it.
+            angle = rng.uniform(0.0, 2.0 * np.pi)
+            cos_a, sin_a = np.cos(angle), np.sin(angle)
+            u = (x - 0.5) * cos_a - (y - 0.5) * sin_a + 0.72
+            v = (x - 0.5) * sin_a + (y - 0.5) * cos_a + 0.72
+            limit = int(np.ceil(1.44 * frequency)) + 1
+            grid = rng.normal(0, 1, (limit + 1, limit + 1)).astype(np.float32)
+            gx = u * frequency
+            gy = v * frequency
 
         x0 = np.floor(gx).astype(np.int32)
         y0 = np.floor(gy).astype(np.int32)
-        x1 = np.minimum(x0 + 1, frequency)
-        y1 = np.minimum(y0 + 1, frequency)
+        x1 = np.minimum(x0 + 1, limit)
+        y1 = np.minimum(y0 + 1, limit)
 
         tx = gx - x0
         ty = gy - y0
@@ -51,6 +77,21 @@ def smooth_noise(size, rng):
     noise -= float(noise.min())
     noise /= max(float(noise.max()), 1e-6)
     return noise.astype(np.float32)
+
+
+def widen(mask, radius):
+    """Grow a boolean mask by a round brush of this many pixels (0 = unchanged)."""
+    if radius <= 0:
+        return mask
+    grown = mask.copy()
+    rows, cols = mask.shape
+    for dr in range(-radius, radius + 1):
+        for dc in range(-radius, radius + 1):
+            if dr * dr + dc * dc > radius * radius or (dr == 0 and dc == 0):
+                continue
+            src = mask[max(0, -dr):rows - max(0, dr), max(0, -dc):cols - max(0, dc)]
+            grown[max(0, dr):rows - max(0, -dr), max(0, dc):cols - max(0, -dc)] |= src
+    return grown
 
 
 def snow_line_for(climate):
@@ -162,6 +203,13 @@ def make_example(size, rng, climate=None, landmass=None):
             shape += 0.05
         land_shape = np.maximum(land_shape, shape)
 
+    # Fade land out toward the map border, so islands are whole instead of cut off by
+    # the edge of the map. (A shape peaks at about 1.4, so taking 1.6 off at the very
+    # edge always leaves open sea there.)
+    border = 1.0 - np.maximum(np.abs(x), np.abs(y))          # 0 at the edge, 1 in the middle
+    fade = np.clip(1.0 - border / EDGE_FADE_WIDTH, 0.0, 1.0)
+    land_shape = land_shape - 1.6 * fade * fade * (3.0 - 2.0 * fade)
+
     land = (land_shape > 0.0).astype(np.float32)
 
     # A broad ridge field provides realistic mountain chains instead of random pixels.
@@ -217,6 +265,10 @@ def make_example(size, rng, climate=None, landmass=None):
 
         for r, c in trace_river(elevation, land, start, size * 2, river_mask):
             river_mask[r, c] = True
+
+    # Rivers are traced one pixel wide: on big maps that's a ditch, so widen them
+    # (radius 1 pixel at 512, 4 at 2048; small maps are unchanged)
+    river_mask = widen(river_mask, size // 512)
 
     climate_map = np.full((size, size), climate, dtype=np.float32)
     guide = np.stack([

@@ -1,3 +1,27 @@
+# Atlas AI v0.3.2: big detailed maps
+
+Changes to v0.3.1 (below). All tests: `python -m unittest tests.test_fixes tests.test_upgrades -v` (numpy only).
+
+- **2048 x 2048 maps by default** (procedural): a 2 km world at 1 metre per pixel, 16x the
+  detail of a 512 map. Generating and exporting one takes about 15 s. The neural model still
+  defaults to 64 (the size it was trained on).
+- **Real fine detail on big maps:** extra noise layers (`DETAIL_LAYERS` in `atlas_ai/data.py`) add
+  knolls and gullies; each is turned to a random angle so no square grid pattern shows. They only
+  switch on when a map is big enough (each noise cell 8+ pixels), so **maps of 128 pixels or less,
+  and the training data, come out exactly as before.**
+- **Wider rivers on big maps** (`widen()`): about 9 m across at 2048 instead of a 1-pixel ditch.
+- **Islands no longer get cut off by the map edge:** land fades out near the border
+  (`EDGE_FADE_WIDTH`). Note this does change maps of every size.
+- **`height.r32`** is exported too: the heights in metres as raw little-endian float32, exact and
+  easy for game engines to read (no PNG decoder needed). `world.json` describes it.
+- `sample_world_2048/` replaces `sample_world_256/`.
+- New tests in `tests/test_upgrades.py`: no land on the map edge, small maps unchanged, a 2048 map
+  is detailed and has wide rivers, `height.r32` holds the exact heights.
+
+Because of the extra noise layers and the edge fade, a seed gives a different world than in v0.3.1.
+
+---
+
 # Atlas AI v0.3.1: fixes and a data export
 
 Changes to v0.3 (`Atlas_AI_v0_3-master`). Every change is in git, so `git log -p` or

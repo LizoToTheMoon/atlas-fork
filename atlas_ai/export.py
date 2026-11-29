@@ -2,6 +2,7 @@
 
 A world folder holds:
     height.png     16-bit grayscale heightmap (land and sea floor)
+    height.r32     the same heights in metres, raw little-endian float32 (exact; easy for engines)
     terrain.png    8-bit terrain class per cell (0..9, see TERRAIN_NAMES)
     water.png      8-bit mask: 255 where there is standing water (sea and lakes)
     world.json     scale, sea level and how to turn pixel values into metres
@@ -108,6 +109,9 @@ def export_world(folder, guide, terrain, seed, climate, landmass, source,
     low, high = -float(depth_m), float(height_m)
     scaled = np.round((heights - low) / (high - low) * 65535.0)
     write_gray_png(folder / "height.png", np.clip(scaled, 0, 65535).astype(np.uint16))
+    # the same heights in metres as raw 32-bit floats (little-endian, row by row): exact, and
+    # trivial for an engine to read without a PNG decoder
+    heights.astype("<f4").tofile(folder / "height.r32")
     write_gray_png(folder / "terrain.png", terrain.astype(np.uint8))
     water = (guide[1] <= 0.5)
     write_gray_png(folder / "water.png", np.where(water, 255, 0).astype(np.uint8))
@@ -124,6 +128,7 @@ def export_world(folder, guide, terrain, seed, climate, landmass, source,
         "height_max_m": high,
         "sea_level_m": 0.0,
         "height_encoding": "metres = height_min_m + value / 65535 * (height_max_m - height_min_m)",
+        "height_raw": "height.r32: width*height little-endian float32 metres, row by row",
         "orientation": "row 0 = north edge (-Z), column 0 = west edge (-X)",
         "terrain_classes": {str(i): name for i, name in enumerate(TERRAIN_NAMES)},
         "seed": int(seed),
