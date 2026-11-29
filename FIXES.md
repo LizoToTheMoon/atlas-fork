@@ -1,0 +1,99 @@
+# Atlas AI v0.3.1: fixes and a data export
+
+Changes to v0.3 (`Atlas_AI_v0_3-master`). Every change is in git, so `git log -p` or
+`atlas_v0.3.1_fixes.patch` shows exactly what's different.
+
+## 1. Bug: snow was backwards
+
+`atlas_ai/data.py` had:
+
+```python
+snow_line = 0.82 - 0.12 * climate          # climate 0 = cold, 1 = warm
+snow = inland_land & (elevation >= max(0.76, snow_line))
+```
+
+As the climate gets warmer, the snow line goes *down*, so warm worlds got more snow.
+Measured over 8 seeds: **cold worlds had 8 snow cells, warm worlds 179.**
+
+Now `snow_line_for(climate) = 0.72 + 0.14 * climate`: snow starts at 0.72 on the coldest
+world and at 0.86 on the warmest (only the highest peaks, or none). Same 8 seeds:
+**cold 555 snow cells, warm 0.**
+
+Note: this changes the training labels, so **regenerate the dataset and retrain** before
+using `--render-source neural`. An old checkpoint learned the backwards rule.
+
+## 2. Bug: rivers got stuck in dips
+
+When a river reached a cell with no lower neighbour (a dip), the old code worked out a new
+direction (`nr`, `nc`) but never used it: it then set `row, col = lowest_row, lowest_col`,
+which was the same cell. The river sat there for the rest of its steps.
+
+On a test map with a dip, the old loop took **96 steps but covered only 9 cells**
+and never reached the sea.
+
+Now the river logic is its own function, `trace_river()`:
+- it moves to the lowest neighbour it hasn't visited yet; in a dip it still moves on
+  (to the lowest one, even slightly uphill), so it spills out like real water
+- water cells count as lowest, so rivers head into the sea or a lake when one is next to them
+- it stops at the sea/lake, at the map edge, or when it joins another river
+
+Because the old code drew random numbers in the stuck case, the same `--seed` now gives
+slightly different rivers than v0.3.
+
+## 3. New: export the world as data (`--export`)
+
+`generate.py` only saved a picture (with a title and margins), which a game can't load.
+Now:
+
+```powershell
+python generate.py --render-source procedural --seed 42 --size 256 --export worlds/island42
+```
+
+writes a folder:
+
+| File | What it is |
+|---|---|
+| `height.png` | 16-bit grayscale heightmap: land and sea floor |
+| `terrain.png` | 8-bit terrain class per cell (0..9, same order as `TERRAIN_NAMES`) |
+| `water.png` | 255 where there's standing water (sea and lakes), 0 elsewhere |
+| `world.json` | scale, sea level, and how to turn pixels into metres |
+
+`metres = height_min_m + value / 65535 * (height_max_m - height_min_m)`, sea level is 0 m.
+Options: `--world-size` (metres across, default 2048), `--height-m` (highest peak, default 400),
+`--depth-m` (deepest sea, default 60). Row 0 is the north edge, column 0 the west edge.
+
+The code is in `atlas_ai/export.py`. It writes PNGs with just numpy and the standard
+library: no new requirements.
+
+`sample_world_256/` is an example export (seed 42, 256x256), with a `preview.png`.
+
+## 4. Smaller things
+
+- `generate.py` only imports PyTorch when it needs the neural model, so
+  `--render-source procedural` (and `--export` with it) works without PyTorch installed.
+- Maps of any size divisible by 4 work: 256x256 generates and exports in about 0.1 s.
+
+## Tests
+
+`tests/test_fixes.py` checks all of the above and needs only numpy:
+
+```powershell
+python -m unittest tests.test_fixes -v
+```
+
+6 tests: the snow line rises with climate; cold worlds get more snow than warm ones; a
+river spills out of a dip and reaches the sea; generated worlds still get rivers; 8- and
+16-bit PNGs read back exactly; an exported world decodes back to the right heights, terrain
+and water. The original `tests/test_pipeline.py` is unchanged (it needs PyTorch).
+
+## Suggestions (not changed)
+
+- **The neural network learns rules the code already has.** The labels come from
+  if-statements on the inputs (`elevation >= 0.72` means mountains, and so on), so the network
+  can only learn to copy those thresholds. Training it on real elevation and land-cover data
+  (e.g. public satellite datasets) would let it learn things the rules can't.
+- **Islands get cut off at the map edge.** Continent centres can be placed up to 0.86 from
+  the middle, with radii that reach past the edge. Fading `land_shape` down near the
+  border would keep worlds whole.
+- **The README describes v0.4** (and `models/atlas_v03_backup.pt`), but this download is v0.3
+  with no models folder.
