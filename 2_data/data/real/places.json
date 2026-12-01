@@ -1,0 +1,1650 @@
+[
+ {
+  "name": "N36W120_0_0",
+  "region": "Sierra Nevada and Central Valley, USA",
+  "south": 36,
+  "north": 37.0,
+  "west": -119.744,
+  "east": -118.5
+ },
+ {
+  "name": "N36W120_0_1",
+  "region": "Sierra Nevada and Central Valley, USA",
+  "south": 36,
+  "north": 37.0,
+  "west": -118.5,
+  "east": -117.256
+ },
+ {
+  "name": "N36W120_1_0",
+  "region": "Sierra Nevada and Central Valley, USA",
+  "south": 37,
+  "north": 38.0,
+  "west": -119.7605,
+  "east": -118.5
+ },
+ {
+  "name": "N36W120_1_1",
+  "region": "Sierra Nevada and Central Valley, USA",
+  "south": 37,
+  "north": 38.0,
+  "west": -118.5,
+  "east": -117.2395
+ },
+ {
+  "name": "N36W120_2_0",
+  "region": "Sierra Nevada and Central Valley, USA",
+  "south": 38,
+  "north": 39.0,
+  "west": -119.7778,
+  "east": -118.5
+ },
+ {
+  "name": "N36W120_2_1",
+  "region": "Sierra Nevada and Central Valley, USA",
+  "south": 38,
+  "north": 39.0,
+  "west": -118.5,
+  "east": -117.2222
+ },
+ {
+  "name": "N45E006_0_0",
+  "region": "the Alps",
+  "south": 45,
+  "north": 46.0,
+  "west": 6.0733,
+  "east": 7.5
+ },
+ {
+  "name": "N45E006_0_1",
+  "region": "the Alps",
+  "south": 45,
+  "north": 46.0,
+  "west": 7.5,
+  "east": 8.9267
+ },
+ {
+  "name": "N45E006_1_0",
+  "region": "the Alps",
+  "south": 46,
+  "north": 47.0,
+  "west": 6.0473,
+  "east": 7.5
+ },
+ {
+  "name": "N45E006_1_1",
+  "region": "the Alps",
+  "south": 46,
+  "north": 47.0,
+  "west": 7.5,
+  "east": 8.9527
+ },
+ {
+  "name": "N45E006_2_0",
+  "region": "the Alps",
+  "south": 47,
+  "north": 48.0,
+  "west": 6.0198,
+  "east": 7.5
+ },
+ {
+  "name": "N45E006_2_1",
+  "region": "the Alps",
+  "south": 47,
+  "north": 48.0,
+  "west": 7.5,
+  "east": 8.9802
+ },
+ {
+  "name": "N27E084_0_0",
+  "region": "the Himalaya, Nepal",
+  "south": 27,
+  "north": 28.0,
+  "west": 84.3726,
+  "east": 85.5
+ },
+ {
+  "name": "N27E084_0_1",
+  "region": "the Himalaya, Nepal",
+  "south": 27,
+  "north": 28.0,
+  "west": 85.5,
+  "east": 86.6274
+ },
+ {
+  "name": "N27E084_1_0",
+  "region": "the Himalaya, Nepal",
+  "south": 28,
+  "north": 29.0,
+  "west": 84.3621,
+  "east": 85.5
+ },
+ {
+  "name": "N27E084_1_1",
+  "region": "the Himalaya, Nepal",
+  "south": 28,
+  "north": 29.0,
+  "west": 85.5,
+  "east": 86.6379
+ },
+ {
+  "name": "N27E084_2_0",
+  "region": "the Himalaya, Nepal",
+  "south": 29,
+  "north": 30.0,
+  "west": 84.351,
+  "east": 85.5
+ },
+ {
+  "name": "N27E084_2_1",
+  "region": "the Himalaya, Nepal",
+  "south": 29,
+  "north": 30.0,
+  "west": 85.5,
+  "east": 86.649
+ },
+ {
+  "name": "N24E009_0_0",
+  "region": "the Sahara, Algeria",
+  "south": 24,
+  "north": 25.0,
+  "west": 9.4011,
+  "east": 10.5
+ },
+ {
+  "name": "N24E009_0_1",
+  "region": "the Sahara, Algeria",
+  "south": 24,
+  "north": 25.0,
+  "west": 10.5,
+  "east": 11.5989
+ },
+ {
+  "name": "N24E009_1_0",
+  "region": "the Sahara, Algeria",
+  "south": 25,
+  "north": 26.0,
+  "west": 9.3921,
+  "east": 10.5
+ },
+ {
+  "name": "N24E009_1_1",
+  "region": "the Sahara, Algeria",
+  "south": 25,
+  "north": 26.0,
+  "west": 10.5,
+  "east": 11.6079
+ },
+ {
+  "name": "N24E009_2_0",
+  "region": "the Sahara, Algeria",
+  "south": 26,
+  "north": 27.0,
+  "west": 9.3826,
+  "east": 10.5
+ },
+ {
+  "name": "N24E009_2_1",
+  "region": "the Sahara, Algeria",
+  "south": 26,
+  "north": 27.0,
+  "west": 10.5,
+  "east": 11.6174
+ },
+ {
+  "name": "S06W063_0_0",
+  "region": "the Amazon",
+  "south": -6,
+  "north": -5.0,
+  "west": -62.5046,
+  "east": -61.5
+ },
+ {
+  "name": "S06W063_0_1",
+  "region": "the Amazon",
+  "south": -6,
+  "north": -5.0,
+  "west": -61.5,
+  "east": -60.4954
+ },
+ {
+  "name": "S06W063_1_0",
+  "region": "the Amazon",
+  "south": -5,
+  "north": -4.0,
+  "west": -62.5031,
+  "east": -61.5
+ },
+ {
+  "name": "S06W063_1_1",
+  "region": "the Amazon",
+  "south": -5,
+  "north": -4.0,
+  "west": -61.5,
+  "east": -60.4969
+ },
+ {
+  "name": "S06W063_2_0",
+  "region": "the Amazon",
+  "south": -4,
+  "north": -3.0,
+  "west": -62.5019,
+  "east": -61.5
+ },
+ {
+  "name": "S06W063_2_1",
+  "region": "the Amazon",
+  "south": -4,
+  "north": -3.0,
+  "west": -61.5,
+  "east": -60.4981
+ },
+ {
+  "name": "N60W150_0_0",
+  "region": "Alaska Range",
+  "south": 60,
+  "north": 61.0,
+  "west": -149.5154,
+  "east": -147.4846
+ },
+ {
+  "name": "N60W150_1_0",
+  "region": "Alaska Range",
+  "south": 61,
+  "north": 62.0,
+  "west": -149.5479,
+  "east": -147.4521
+ },
+ {
+  "name": "N60W150_2_0",
+  "region": "Alaska Range",
+  "south": 62,
+  "north": 63.0,
+  "west": -149.5828,
+  "east": -147.4172
+ },
+ {
+  "name": "N63W021_0_0",
+  "region": "Iceland",
+  "south": 63,
+  "north": 64.0,
+  "west": -20.6206,
+  "east": -18.3794
+ },
+ {
+  "name": "N63W021_1_0",
+  "region": "Iceland",
+  "south": 64,
+  "north": 65.0,
+  "west": -20.6614,
+  "east": -18.3386
+ },
+ {
+  "name": "N63W021_2_0",
+  "region": "Iceland",
+  "south": 65,
+  "north": 66.0,
+  "west": -20.7057,
+  "east": -18.2943
+ },
+ {
+  "name": "S36E147_0_0",
+  "region": "south-east Australia",
+  "south": -36,
+  "north": -35.0,
+  "west": 147.2717,
+  "east": 148.5
+ },
+ {
+  "name": "S36E147_0_1",
+  "region": "south-east Australia",
+  "south": -36,
+  "north": -35.0,
+  "west": 148.5,
+  "east": 149.7283
+ },
+ {
+  "name": "S36E147_1_0",
+  "region": "south-east Australia",
+  "south": -35,
+  "north": -34.0,
+  "west": 147.2866,
+  "east": 148.5
+ },
+ {
+  "name": "S36E147_1_1",
+  "region": "south-east Australia",
+  "south": -35,
+  "north": -34.0,
+  "west": 148.5,
+  "east": 149.7134
+ },
+ {
+  "name": "S36E147_2_0",
+  "region": "south-east Australia",
+  "south": -34,
+  "north": -33.0,
+  "west": 147.3008,
+  "east": 148.5
+ },
+ {
+  "name": "S36E147_2_1",
+  "region": "south-east Australia",
+  "south": -34,
+  "north": -33.0,
+  "west": 148.5,
+  "east": 149.6992
+ },
+ {
+  "name": "N33E132_0_0",
+  "region": "southern Japan",
+  "south": 33,
+  "north": 34.0,
+  "west": 132.3008,
+  "east": 133.5
+ },
+ {
+  "name": "N33E132_0_1",
+  "region": "southern Japan",
+  "south": 33,
+  "north": 34.0,
+  "west": 133.5,
+  "east": 134.6992
+ },
+ {
+  "name": "N33E132_1_0",
+  "region": "southern Japan",
+  "south": 34,
+  "north": 35.0,
+  "west": 132.2866,
+  "east": 133.5
+ },
+ {
+  "name": "N33E132_1_1",
+  "region": "southern Japan",
+  "south": 34,
+  "north": 35.0,
+  "west": 133.5,
+  "east": 134.7134
+ },
+ {
+  "name": "N33E132_2_0",
+  "region": "southern Japan",
+  "south": 35,
+  "north": 36.0,
+  "west": 132.2717,
+  "east": 133.5
+ },
+ {
+  "name": "N33E132_2_1",
+  "region": "southern Japan",
+  "south": 35,
+  "north": 36.0,
+  "west": 133.5,
+  "east": 134.7283
+ },
+ {
+  "name": "N18W072_0_0",
+  "region": "Hispaniola",
+  "south": 18,
+  "north": 19.0,
+  "west": -71.5545,
+  "east": -70.5
+ },
+ {
+  "name": "N18W072_0_1",
+  "region": "Hispaniola",
+  "south": 18,
+  "north": 19.0,
+  "west": -70.5,
+  "east": -69.4455
+ },
+ {
+  "name": "N18W072_1_0",
+  "region": "Hispaniola",
+  "south": 19,
+  "north": 20.0,
+  "west": -71.5608,
+  "east": -70.5
+ },
+ {
+  "name": "N18W072_1_1",
+  "region": "Hispaniola",
+  "south": 19,
+  "north": 20.0,
+  "west": -70.5,
+  "east": -69.4392
+ },
+ {
+  "name": "N24E033_0_0",
+  "region": "Egypt and the Red Sea",
+  "south": 24,
+  "north": 25.0,
+  "west": 33.4011,
+  "east": 34.5
+ },
+ {
+  "name": "N24E033_0_1",
+  "region": "Egypt and the Red Sea",
+  "south": 24,
+  "north": 25.0,
+  "west": 34.5,
+  "east": 35.5989
+ },
+ {
+  "name": "N24E033_1_0",
+  "region": "Egypt and the Red Sea",
+  "south": 25,
+  "north": 26.0,
+  "west": 33.3921,
+  "east": 34.5
+ },
+ {
+  "name": "N24E033_1_1",
+  "region": "Egypt and the Red Sea",
+  "south": 25,
+  "north": 26.0,
+  "west": 34.5,
+  "east": 35.6079
+ },
+ {
+  "name": "N24E033_2_0",
+  "region": "Egypt and the Red Sea",
+  "south": 26,
+  "north": 27.0,
+  "west": 33.3826,
+  "east": 34.5
+ },
+ {
+  "name": "N54W006_0_0",
+  "region": "Scotland and Northern Ireland",
+  "south": 54,
+  "north": 55.0,
+  "west": -5.361,
+  "east": -3.639
+ },
+ {
+  "name": "N54W006_1_0",
+  "region": "Scotland and Northern Ireland",
+  "south": 55,
+  "north": 56.0,
+  "west": -5.3828,
+  "east": -3.6172
+ },
+ {
+  "name": "N54W006_2_0",
+  "region": "Scotland and Northern Ireland",
+  "south": 56,
+  "north": 57.0,
+  "west": -5.4059,
+  "east": -3.5941
+ },
+ {
+  "name": "N39E021_0_0",
+  "region": "Greece",
+  "south": 39,
+  "north": 40.0,
+  "west": 21.204,
+  "east": 22.5
+ },
+ {
+  "name": "N39E021_0_1",
+  "region": "Greece",
+  "south": 39,
+  "north": 40.0,
+  "west": 22.5,
+  "east": 23.796
+ },
+ {
+  "name": "N39E021_1_0",
+  "region": "Greece",
+  "south": 40,
+  "north": 41.0,
+  "west": 21.1849,
+  "east": 22.5
+ },
+ {
+  "name": "N39E021_1_1",
+  "region": "Greece",
+  "south": 40,
+  "north": 41.0,
+  "west": 22.5,
+  "east": 23.8151
+ },
+ {
+  "name": "N39E021_2_0",
+  "region": "Greece",
+  "south": 41,
+  "north": 42.0,
+  "west": 21.1648,
+  "east": 22.5
+ },
+ {
+  "name": "N39E021_2_1",
+  "region": "Greece",
+  "south": 41,
+  "north": 42.0,
+  "west": 22.5,
+  "east": 23.8352
+ },
+ {
+  "name": "S45E168_0_0",
+  "region": "Southern Alps, New Zealand",
+  "south": -45,
+  "north": -44.0,
+  "west": 168.098,
+  "east": 169.5
+ },
+ {
+  "name": "S45E168_0_1",
+  "region": "Southern Alps, New Zealand",
+  "south": -45,
+  "north": -44.0,
+  "west": 169.5,
+  "east": 170.902
+ },
+ {
+  "name": "S45E168_1_0",
+  "region": "Southern Alps, New Zealand",
+  "south": -44,
+  "north": -43.0,
+  "west": 168.1214,
+  "east": 169.5
+ },
+ {
+  "name": "S45E168_1_1",
+  "region": "Southern Alps, New Zealand",
+  "south": -44,
+  "north": -43.0,
+  "west": 169.5,
+  "east": 170.8786
+ },
+ {
+  "name": "N03E009_0_0",
+  "region": "Mount Cameroon and the coast",
+  "south": 3,
+  "north": 4.0,
+  "west": 9.4981,
+  "east": 10.5
+ },
+ {
+  "name": "N03E009_0_1",
+  "region": "Mount Cameroon and the coast",
+  "south": 3,
+  "north": 4.0,
+  "west": 10.5,
+  "east": 11.5019
+ },
+ {
+  "name": "N03E009_1_0",
+  "region": "Mount Cameroon and the coast",
+  "south": 4,
+  "north": 5.0,
+  "west": 9.4969,
+  "east": 10.5
+ },
+ {
+  "name": "N03E009_1_1",
+  "region": "Mount Cameroon and the coast",
+  "south": 4,
+  "north": 5.0,
+  "west": 10.5,
+  "east": 11.5031
+ },
+ {
+  "name": "N03E009_2_0",
+  "region": "Mount Cameroon and the coast",
+  "south": 5,
+  "north": 6.0,
+  "west": 9.4954,
+  "east": 10.5
+ },
+ {
+  "name": "N03E009_2_1",
+  "region": "Mount Cameroon and the coast",
+  "south": 5,
+  "north": 6.0,
+  "west": 10.5,
+  "east": 11.5046
+ },
+ {
+  "name": "N36E138_0_0",
+  "region": "Japanese Alps",
+  "south": 36,
+  "north": 37.0,
+  "west": 138.256,
+  "east": 139.5
+ },
+ {
+  "name": "N36E138_0_1",
+  "region": "Japanese Alps",
+  "south": 36,
+  "north": 37.0,
+  "west": 139.5,
+  "east": 140.744
+ },
+ {
+  "name": "N36E138_1_0",
+  "region": "Japanese Alps",
+  "south": 37,
+  "north": 38.0,
+  "west": 138.2395,
+  "east": 139.5
+ },
+ {
+  "name": "N36E138_1_1",
+  "region": "Japanese Alps",
+  "south": 37,
+  "north": 38.0,
+  "west": 139.5,
+  "east": 140.7605
+ },
+ {
+  "name": "N36E138_2_0",
+  "region": "Japanese Alps",
+  "south": 38,
+  "north": 39.0,
+  "west": 138.2222,
+  "east": 139.5
+ },
+ {
+  "name": "N36E138_2_1",
+  "region": "Japanese Alps",
+  "south": 38,
+  "north": 39.0,
+  "west": 139.5,
+  "east": 140.7778
+ },
+ {
+  "name": "N45W123_0_0",
+  "region": "Cascades and Willamette, Oregon",
+  "south": 45,
+  "north": 46.0,
+  "west": -122.9267,
+  "east": -121.5
+ },
+ {
+  "name": "N45W123_0_1",
+  "region": "Cascades and Willamette, Oregon",
+  "south": 45,
+  "north": 46.0,
+  "west": -121.5,
+  "east": -120.0733
+ },
+ {
+  "name": "N45W123_1_0",
+  "region": "Cascades and Willamette, Oregon",
+  "south": 46,
+  "north": 47.0,
+  "west": -122.9527,
+  "east": -121.5
+ },
+ {
+  "name": "N45W123_1_1",
+  "region": "Cascades and Willamette, Oregon",
+  "south": 46,
+  "north": 47.0,
+  "west": -121.5,
+  "east": -120.0473
+ },
+ {
+  "name": "N45W123_2_0",
+  "region": "Cascades and Willamette, Oregon",
+  "south": 47,
+  "north": 48.0,
+  "west": -122.9802,
+  "east": -121.5
+ },
+ {
+  "name": "N45W123_2_1",
+  "region": "Cascades and Willamette, Oregon",
+  "south": 47,
+  "north": 48.0,
+  "west": -121.5,
+  "east": -120.0198
+ },
+ {
+  "name": "N36W114_0_0",
+  "region": "Grand Canyon and Utah",
+  "south": 36,
+  "north": 37.0,
+  "west": -113.744,
+  "east": -112.5
+ },
+ {
+  "name": "N36W114_0_1",
+  "region": "Grand Canyon and Utah",
+  "south": 36,
+  "north": 37.0,
+  "west": -112.5,
+  "east": -111.256
+ },
+ {
+  "name": "N36W114_1_0",
+  "region": "Grand Canyon and Utah",
+  "south": 37,
+  "north": 38.0,
+  "west": -113.7605,
+  "east": -112.5
+ },
+ {
+  "name": "N36W114_1_1",
+  "region": "Grand Canyon and Utah",
+  "south": 37,
+  "north": 38.0,
+  "west": -112.5,
+  "east": -111.2395
+ },
+ {
+  "name": "N36W114_2_0",
+  "region": "Grand Canyon and Utah",
+  "south": 38,
+  "north": 39.0,
+  "west": -113.7778,
+  "east": -112.5
+ },
+ {
+  "name": "N36W114_2_1",
+  "region": "Grand Canyon and Utah",
+  "south": 38,
+  "north": 39.0,
+  "west": -112.5,
+  "east": -111.2222
+ },
+ {
+  "name": "N66E012_0_0",
+  "region": "Norwegian fjords",
+  "south": 66,
+  "north": 67.0,
+  "west": 12.2461,
+  "east": 14.7539
+ },
+ {
+  "name": "N66E012_1_0",
+  "region": "Norwegian fjords",
+  "south": 67,
+  "north": 68.0,
+  "west": 12.1934,
+  "east": 14.8066
+ },
+ {
+  "name": "N66E012_2_0",
+  "region": "Norwegian fjords",
+  "south": 68,
+  "north": 69.0,
+  "west": 12.1357,
+  "east": 14.8643
+ },
+ {
+  "name": "S24E045_0_0",
+  "region": "southern Madagascar",
+  "south": -24,
+  "north": -23.0,
+  "west": 45.4096,
+  "east": 46.5
+ },
+ {
+  "name": "S24E045_0_1",
+  "region": "southern Madagascar",
+  "south": -24,
+  "north": -23.0,
+  "west": 46.5,
+  "east": 47.5904
+ },
+ {
+  "name": "S24E045_1_0",
+  "region": "southern Madagascar",
+  "south": -23,
+  "north": -22.0,
+  "west": 45.4176,
+  "east": 46.5
+ },
+ {
+  "name": "S24E045_1_1",
+  "region": "southern Madagascar",
+  "south": -23,
+  "north": -22.0,
+  "west": 46.5,
+  "east": 47.5824
+ },
+ {
+  "name": "S24E045_2_0",
+  "region": "southern Madagascar",
+  "south": -22,
+  "north": -21.0,
+  "west": 45.4252,
+  "east": 46.5
+ },
+ {
+  "name": "S24E045_2_1",
+  "region": "southern Madagascar",
+  "south": -22,
+  "north": -21.0,
+  "west": 46.5,
+  "east": 47.5748
+ },
+ {
+  "name": "N09E036_0_0",
+  "region": "Ethiopian Highlands",
+  "south": 9,
+  "north": 10.0,
+  "west": 36.4861,
+  "east": 37.5
+ },
+ {
+  "name": "N09E036_0_1",
+  "region": "Ethiopian Highlands",
+  "south": 9,
+  "north": 10.0,
+  "west": 37.5,
+  "east": 38.5139
+ },
+ {
+  "name": "N09E036_1_0",
+  "region": "Ethiopian Highlands",
+  "south": 10,
+  "north": 11.0,
+  "west": 36.483,
+  "east": 37.5
+ },
+ {
+  "name": "N09E036_1_1",
+  "region": "Ethiopian Highlands",
+  "south": 10,
+  "north": 11.0,
+  "west": 37.5,
+  "east": 38.517
+ },
+ {
+  "name": "N09E036_2_0",
+  "region": "Ethiopian Highlands",
+  "south": 11,
+  "north": 12.0,
+  "west": 36.4795,
+  "east": 37.5
+ },
+ {
+  "name": "N09E036_2_1",
+  "region": "Ethiopian Highlands",
+  "south": 11,
+  "north": 12.0,
+  "west": 37.5,
+  "east": 38.5205
+ },
+ {
+  "name": "S15W072_0_0",
+  "region": "the Andes, Peru",
+  "south": -15,
+  "north": -14.0,
+  "west": -71.5329,
+  "east": -70.5
+ },
+ {
+  "name": "S15W072_0_1",
+  "region": "the Andes, Peru",
+  "south": -15,
+  "north": -14.0,
+  "west": -70.5,
+  "east": -69.4671
+ },
+ {
+  "name": "S15W072_1_0",
+  "region": "the Andes, Peru",
+  "south": -14,
+  "north": -13.0,
+  "west": -71.5284,
+  "east": -70.5
+ },
+ {
+  "name": "S15W072_1_1",
+  "region": "the Andes, Peru",
+  "south": -14,
+  "north": -13.0,
+  "west": -70.5,
+  "east": -69.4716
+ },
+ {
+  "name": "S15W072_2_0",
+  "region": "the Andes, Peru",
+  "south": -13,
+  "north": -12.0,
+  "west": -71.5243,
+  "east": -70.5
+ },
+ {
+  "name": "S15W072_2_1",
+  "region": "the Andes, Peru",
+  "south": -13,
+  "north": -12.0,
+  "west": -70.5,
+  "east": -69.4757
+ },
+ {
+  "name": "S27W069_0_0",
+  "region": "Atacama and the Andes",
+  "south": -27,
+  "north": -26.0,
+  "west": -68.6174,
+  "east": -67.5
+ },
+ {
+  "name": "S27W069_0_1",
+  "region": "Atacama and the Andes",
+  "south": -27,
+  "north": -26.0,
+  "west": -67.5,
+  "east": -66.3826
+ },
+ {
+  "name": "S27W069_1_0",
+  "region": "Atacama and the Andes",
+  "south": -26,
+  "north": -25.0,
+  "west": -68.6079,
+  "east": -67.5
+ },
+ {
+  "name": "S27W069_1_1",
+  "region": "Atacama and the Andes",
+  "south": -26,
+  "north": -25.0,
+  "west": -67.5,
+  "east": -66.3921
+ },
+ {
+  "name": "S27W069_2_0",
+  "region": "Atacama and the Andes",
+  "south": -25,
+  "north": -24.0,
+  "west": -68.5989,
+  "east": -67.5
+ },
+ {
+  "name": "S27W069_2_1",
+  "region": "Atacama and the Andes",
+  "south": -25,
+  "north": -24.0,
+  "west": -67.5,
+  "east": -66.4011
+ },
+ {
+  "name": "N42E072_0_0",
+  "region": "Tian Shan, Kyrgyzstan",
+  "south": 42,
+  "north": 43.0,
+  "west": 72.1437,
+  "east": 73.5
+ },
+ {
+  "name": "N42E072_0_1",
+  "region": "Tian Shan, Kyrgyzstan",
+  "south": 42,
+  "north": 43.0,
+  "west": 73.5,
+  "east": 74.8563
+ },
+ {
+  "name": "N42E072_1_0",
+  "region": "Tian Shan, Kyrgyzstan",
+  "south": 43,
+  "north": 44.0,
+  "west": 72.1214,
+  "east": 73.5
+ },
+ {
+  "name": "N42E072_1_1",
+  "region": "Tian Shan, Kyrgyzstan",
+  "south": 43,
+  "north": 44.0,
+  "west": 73.5,
+  "east": 74.8786
+ },
+ {
+  "name": "N42E072_2_0",
+  "region": "Tian Shan, Kyrgyzstan",
+  "south": 44,
+  "north": 45.0,
+  "west": 72.098,
+  "east": 73.5
+ },
+ {
+  "name": "N42E072_2_1",
+  "region": "Tian Shan, Kyrgyzstan",
+  "south": 44,
+  "north": 45.0,
+  "west": 73.5,
+  "east": 74.902
+ },
+ {
+  "name": "N48E087_0_0",
+  "region": "Altai and the steppe",
+  "south": 48,
+  "north": 49.0,
+  "west": 87.7454,
+  "east": 89.2546
+ },
+ {
+  "name": "N48E087_1_0",
+  "region": "Altai and the steppe",
+  "south": 49,
+  "north": 50.0,
+  "west": 87.7301,
+  "east": 89.2699
+ },
+ {
+  "name": "N48E087_2_0",
+  "region": "Altai and the steppe",
+  "south": 50,
+  "north": 51.0,
+  "west": 87.7139,
+  "east": 89.2861
+ },
+ {
+  "name": "N54E009_0_0",
+  "region": "Denmark",
+  "south": 54,
+  "north": 55.0,
+  "west": 9.639,
+  "east": 11.361
+ },
+ {
+  "name": "N54E009_1_0",
+  "region": "Denmark",
+  "south": 55,
+  "north": 56.0,
+  "west": 9.6172,
+  "east": 11.3828
+ },
+ {
+  "name": "N54E009_2_0",
+  "region": "Denmark",
+  "south": 56,
+  "north": 57.0,
+  "west": 9.5941,
+  "east": 11.4059
+ },
+ {
+  "name": "N06E099_0_0",
+  "region": "Malay Peninsula",
+  "south": 6,
+  "north": 7.0,
+  "west": 99.4935,
+  "east": 100.5
+ },
+ {
+  "name": "N06E099_0_1",
+  "region": "Malay Peninsula",
+  "south": 6,
+  "north": 7.0,
+  "west": 100.5,
+  "east": 101.5065
+ },
+ {
+  "name": "N06E099_1_0",
+  "region": "Malay Peninsula",
+  "south": 7,
+  "north": 8.0,
+  "west": 99.4914,
+  "east": 100.5
+ },
+ {
+  "name": "N06E099_1_1",
+  "region": "Malay Peninsula",
+  "south": 7,
+  "north": 8.0,
+  "west": 100.5,
+  "east": 101.5086
+ },
+ {
+  "name": "N06E099_2_0",
+  "region": "Malay Peninsula",
+  "south": 8,
+  "north": 9.0,
+  "west": 99.4889,
+  "east": 100.5
+ },
+ {
+  "name": "N03E114_0_0",
+  "region": "Borneo",
+  "south": 3,
+  "north": 4.0,
+  "west": 114.4981,
+  "east": 115.5
+ },
+ {
+  "name": "N03E114_0_1",
+  "region": "Borneo",
+  "south": 3,
+  "north": 4.0,
+  "west": 115.5,
+  "east": 116.5019
+ },
+ {
+  "name": "N03E114_1_0",
+  "region": "Borneo",
+  "south": 4,
+  "north": 5.0,
+  "west": 114.4969,
+  "east": 115.5
+ },
+ {
+  "name": "N03E114_1_1",
+  "region": "Borneo",
+  "south": 4,
+  "north": 5.0,
+  "west": 115.5,
+  "east": 116.5031
+ },
+ {
+  "name": "N03E114_2_0",
+  "region": "Borneo",
+  "south": 5,
+  "north": 6.0,
+  "west": 114.4954,
+  "east": 115.5
+ },
+ {
+  "name": "N03E114_2_1",
+  "region": "Borneo",
+  "south": 5,
+  "north": 6.0,
+  "west": 115.5,
+  "east": 116.5046
+ },
+ {
+  "name": "S09E114_0_0",
+  "region": "Bali and Lombok",
+  "south": -9,
+  "north": -8.0,
+  "west": 114.4889,
+  "east": 115.5
+ },
+ {
+  "name": "S09E114_0_1",
+  "region": "Bali and Lombok",
+  "south": -9,
+  "north": -8.0,
+  "west": 115.5,
+  "east": 116.5111
+ },
+ {
+  "name": "S09E114_2_0",
+  "region": "Bali and Lombok",
+  "south": -7,
+  "north": -6.0,
+  "west": 114.4935,
+  "east": 115.5
+ },
+ {
+  "name": "N66E030_0_0",
+  "region": "Kola tundra",
+  "south": 66,
+  "north": 67.0,
+  "west": 30.2461,
+  "east": 32.7539
+ },
+ {
+  "name": "N66E030_1_0",
+  "region": "Kola tundra",
+  "south": 67,
+  "north": 68.0,
+  "west": 30.1934,
+  "east": 32.8066
+ },
+ {
+  "name": "N66E030_2_0",
+  "region": "Kola tundra",
+  "south": 68,
+  "north": 69.0,
+  "west": 30.1357,
+  "east": 32.8643
+ },
+ {
+  "name": "N42E042_0_0",
+  "region": "the Caucasus",
+  "south": 42,
+  "north": 43.0,
+  "west": 42.1437,
+  "east": 43.5
+ },
+ {
+  "name": "N42E042_0_1",
+  "region": "the Caucasus",
+  "south": 42,
+  "north": 43.0,
+  "west": 43.5,
+  "east": 44.8563
+ },
+ {
+  "name": "N42E042_1_0",
+  "region": "the Caucasus",
+  "south": 43,
+  "north": 44.0,
+  "west": 42.1214,
+  "east": 43.5
+ },
+ {
+  "name": "N42E042_1_1",
+  "region": "the Caucasus",
+  "south": 43,
+  "north": 44.0,
+  "west": 43.5,
+  "east": 44.8786
+ },
+ {
+  "name": "N42E042_2_0",
+  "region": "the Caucasus",
+  "south": 44,
+  "north": 45.0,
+  "west": 42.098,
+  "east": 43.5
+ },
+ {
+  "name": "N42E042_2_1",
+  "region": "the Caucasus",
+  "south": 44,
+  "north": 45.0,
+  "west": 43.5,
+  "east": 44.902
+ },
+ {
+  "name": "N30E051_0_0",
+  "region": "Zagros Mountains, Iran",
+  "south": 30,
+  "north": 31.0,
+  "west": 51.3394,
+  "east": 52.5
+ },
+ {
+  "name": "N30E051_0_1",
+  "region": "Zagros Mountains, Iran",
+  "south": 30,
+  "north": 31.0,
+  "west": 52.5,
+  "east": 53.6606
+ },
+ {
+  "name": "N30E051_1_0",
+  "region": "Zagros Mountains, Iran",
+  "south": 31,
+  "north": 32.0,
+  "west": 51.3272,
+  "east": 52.5
+ },
+ {
+  "name": "N30E051_1_1",
+  "region": "Zagros Mountains, Iran",
+  "south": 31,
+  "north": 32.0,
+  "west": 52.5,
+  "east": 53.6728
+ },
+ {
+  "name": "N30E051_2_0",
+  "region": "Zagros Mountains, Iran",
+  "south": 32,
+  "north": 33.0,
+  "west": 51.3143,
+  "east": 52.5
+ },
+ {
+  "name": "N30E051_2_1",
+  "region": "Zagros Mountains, Iran",
+  "south": 32,
+  "north": 33.0,
+  "west": 52.5,
+  "east": 53.6857
+ },
+ {
+  "name": "S21E012_0_0",
+  "region": "the Namib coast",
+  "south": -21,
+  "north": -20.0,
+  "west": 12.4324,
+  "east": 13.5
+ },
+ {
+  "name": "S21E012_0_1",
+  "region": "the Namib coast",
+  "south": -21,
+  "north": -20.0,
+  "west": 13.5,
+  "east": 14.5676
+ },
+ {
+  "name": "S21E012_1_0",
+  "region": "the Namib coast",
+  "south": -20,
+  "north": -19.0,
+  "west": 12.4392,
+  "east": 13.5
+ },
+ {
+  "name": "S21E012_1_1",
+  "region": "the Namib coast",
+  "south": -20,
+  "north": -19.0,
+  "west": 13.5,
+  "east": 14.5608
+ },
+ {
+  "name": "S21E012_2_0",
+  "region": "the Namib coast",
+  "south": -19,
+  "north": -18.0,
+  "west": 12.4455,
+  "east": 13.5
+ },
+ {
+  "name": "S21E012_2_1",
+  "region": "the Namib coast",
+  "south": -19,
+  "north": -18.0,
+  "west": 13.5,
+  "east": 14.5545
+ },
+ {
+  "name": "N24W114_0_1",
+  "region": "Baja California",
+  "south": 24,
+  "north": 25.0,
+  "west": -112.5,
+  "east": -111.4011
+ },
+ {
+  "name": "N24W114_1_1",
+  "region": "Baja California",
+  "south": 25,
+  "north": 26.0,
+  "west": -112.5,
+  "east": -111.3921
+ },
+ {
+  "name": "N24W114_2_0",
+  "region": "Baja California",
+  "south": 26,
+  "north": 27.0,
+  "west": -113.6174,
+  "east": -112.5
+ },
+ {
+  "name": "N24W114_2_1",
+  "region": "Baja California",
+  "south": 26,
+  "north": 27.0,
+  "west": -112.5,
+  "east": -111.3826
+ },
+ {
+  "name": "N48W126_0_0",
+  "region": "Vancouver Island",
+  "south": 48,
+  "north": 49.0,
+  "west": -125.2546,
+  "east": -123.7454
+ },
+ {
+  "name": "N48W126_1_0",
+  "region": "Vancouver Island",
+  "south": 49,
+  "north": 50.0,
+  "west": -125.2699,
+  "east": -123.7301
+ },
+ {
+  "name": "N48W126_2_0",
+  "region": "Vancouver Island",
+  "south": 50,
+  "north": 51.0,
+  "west": -125.2861,
+  "east": -123.7139
+ },
+ {
+  "name": "N09W084_0_0",
+  "region": "Costa Rica",
+  "south": 9,
+  "north": 10.0,
+  "west": -83.5139,
+  "east": -82.5
+ },
+ {
+  "name": "N09W084_0_1",
+  "region": "Costa Rica",
+  "south": 9,
+  "north": 10.0,
+  "west": -82.5,
+  "east": -81.4861
+ },
+ {
+  "name": "N09W084_1_0",
+  "region": "Costa Rica",
+  "south": 10,
+  "north": 11.0,
+  "west": -83.517,
+  "east": -82.5
+ },
+ {
+  "name": "N15W093_0_0",
+  "region": "Guatemala's volcanoes",
+  "south": 15,
+  "north": 16.0,
+  "west": -92.5377,
+  "east": -91.5
+ },
+ {
+  "name": "N15W093_0_1",
+  "region": "Guatemala's volcanoes",
+  "south": 15,
+  "north": 16.0,
+  "west": -91.5,
+  "east": -90.4623
+ },
+ {
+  "name": "N15W093_1_0",
+  "region": "Guatemala's volcanoes",
+  "south": 16,
+  "north": 17.0,
+  "west": -92.5429,
+  "east": -91.5
+ },
+ {
+  "name": "N15W093_1_1",
+  "region": "Guatemala's volcanoes",
+  "south": 16,
+  "north": 17.0,
+  "west": -91.5,
+  "east": -90.4571
+ },
+ {
+  "name": "N15W093_2_0",
+  "region": "Guatemala's volcanoes",
+  "south": 17,
+  "north": 18.0,
+  "west": -92.5485,
+  "east": -91.5
+ },
+ {
+  "name": "N15W093_2_1",
+  "region": "Guatemala's volcanoes",
+  "south": 17,
+  "north": 18.0,
+  "west": -91.5,
+  "east": -90.4515
+ },
+ {
+  "name": "S03E036_0_0",
+  "region": "Kilimanjaro",
+  "south": -3,
+  "north": -2.0,
+  "west": 36.499,
+  "east": 37.5
+ },
+ {
+  "name": "S03E036_0_1",
+  "region": "Kilimanjaro",
+  "south": -3,
+  "north": -2.0,
+  "west": 37.5,
+  "east": 38.501
+ },
+ {
+  "name": "S03E036_1_0",
+  "region": "Kilimanjaro",
+  "south": -2,
+  "north": -1.0,
+  "west": 36.4997,
+  "east": 37.5
+ },
+ {
+  "name": "S03E036_1_1",
+  "region": "Kilimanjaro",
+  "south": -2,
+  "north": -1.0,
+  "west": 37.5,
+  "east": 38.5003
+ },
+ {
+  "name": "S03E036_2_0",
+  "region": "Kilimanjaro",
+  "south": -1,
+  "north": 0.0,
+  "west": 36.5,
+  "east": 37.5
+ },
+ {
+  "name": "S03E036_2_1",
+  "region": "Kilimanjaro",
+  "south": -1,
+  "north": 0.0,
+  "west": 37.5,
+  "east": 38.5
+ },
+ {
+  "name": "N78E012_0_0",
+  "region": "Svalbard",
+  "south": 78,
+  "north": 79.0,
+  "west": 12.0,
+  "east": 15.0
+ },
+ {
+  "name": "N78E012_1_0",
+  "region": "Svalbard",
+  "south": 79,
+  "north": 80.0,
+  "west": 12.0,
+  "east": 15.0
+ },
+ {
+  "name": "N60W045_0_0",
+  "region": "southern Greenland",
+  "south": 60,
+  "north": 61.0,
+  "west": -44.5154,
+  "east": -42.4846
+ },
+ {
+  "name": "N60W045_1_0",
+  "region": "southern Greenland",
+  "south": 61,
+  "north": 62.0,
+  "west": -44.5479,
+  "east": -42.4521
+ },
+ {
+  "name": "N60W045_2_0",
+  "region": "southern Greenland",
+  "south": 62,
+  "north": 63.0,
+  "west": -44.5828,
+  "east": -42.4172
+ },
+ {
+  "name": "N36E117_0_0",
+  "region": "Shandong, China",
+  "south": 36,
+  "north": 37.0,
+  "west": 117.256,
+  "east": 118.5
+ },
+ {
+  "name": "N36E117_0_1",
+  "region": "Shandong, China",
+  "south": 36,
+  "north": 37.0,
+  "west": 118.5,
+  "east": 119.744
+ },
+ {
+  "name": "N36E117_1_0",
+  "region": "Shandong, China",
+  "south": 37,
+  "north": 38.0,
+  "west": 117.2395,
+  "east": 118.5
+ },
+ {
+  "name": "N36E117_1_1",
+  "region": "Shandong, China",
+  "south": 37,
+  "north": 38.0,
+  "west": 118.5,
+  "east": 119.7605
+ },
+ {
+  "name": "N36E117_2_0",
+  "region": "Shandong, China",
+  "south": 38,
+  "north": 39.0,
+  "west": 117.2222,
+  "east": 118.5
+ },
+ {
+  "name": "S33W072_0_0",
+  "region": "central Chile",
+  "south": -33,
+  "north": -32.0,
+  "west": -71.6857,
+  "east": -70.5
+ },
+ {
+  "name": "S33W072_0_1",
+  "region": "central Chile",
+  "south": -33,
+  "north": -32.0,
+  "west": -70.5,
+  "east": -69.3143
+ },
+ {
+  "name": "S33W072_1_0",
+  "region": "central Chile",
+  "south": -32,
+  "north": -31.0,
+  "west": -71.6728,
+  "east": -70.5
+ },
+ {
+  "name": "S33W072_1_1",
+  "region": "central Chile",
+  "south": -32,
+  "north": -31.0,
+  "west": -70.5,
+  "east": -69.3272
+ },
+ {
+  "name": "S33W072_2_0",
+  "region": "central Chile",
+  "south": -31,
+  "north": -30.0,
+  "west": -71.6606,
+  "east": -70.5
+ },
+ {
+  "name": "S33W072_2_1",
+  "region": "central Chile",
+  "south": -31,
+  "north": -30.0,
+  "west": -70.5,
+  "east": -69.3394
+ }
+]

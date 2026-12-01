@@ -1,0 +1,23 @@
+Real-world training data for Atlas AI
+======================================
+
+Elevation: Terrain Tiles (Mapzen / Tilezen, hosted on AWS Open Data).
+  Land elevation is mostly NASA SRTM (public domain). The sea floor and some regions use
+  ETOPO1 and GMTED2010 (public domain). Some countries use national data with these notices:
+  * ArcticDEM terrain data DEM(s) were created from DigitalGlobe, Inc., imagery and funded under
+    National Science Foundation awards 1043681, 1559691, and 1542736.
+  * Australia: (c) Commonwealth of Australia (Geoscience Australia) 2017.
+  * Austria: (c) offene Daten Oesterreichs - Digitales Gelaendemodell (DGM) Oesterreich.
+  * Canada: contains information licensed under the Open Government Licence - Canada.
+  * Europe: produced using Copernicus data and information funded by the European Union - EU-DEM layers.
+  * Mexico: (c) INEGI.
+  * New Zealand: data from the New Zealand Land Information Service (LINZ), CC BY 4.0.
+  * United Kingdom: contains OS data (c) Crown copyright and database right 2017.
+  See https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+
+Land cover: (c) ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021)
+  processed by ESA WorldCover consortium. License: CC BY 4.0.
+  https://esa-worldcover.org
+
+The terrain classes, elevation scaling, shoreline distance, moisture estimate and river masks
+in these files were derived from the above by Atlas AI's fetch_real_data.py.
