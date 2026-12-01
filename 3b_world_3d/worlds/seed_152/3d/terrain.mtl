@@ -1,0 +1,15 @@
+newmtl terrain
+Kd 1 1 1
+Ks 0 0 0
+Ns 10
+map_Kd albedo.png
+map_Bump -bm 1 normal.png
+norm normal.png
+map_Pr roughness.png
+
+newmtl sea
+Kd 0.02 0.09 0.12
+Ks 0.5 0.5 0.5
+Ns 400
+d 0.85
+Pr 0.03
